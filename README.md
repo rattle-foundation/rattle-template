@@ -72,7 +72,7 @@ target/prove/bin/app
 - **It proves on Linux only.** `ubuntu-latest` is right. Windows runners build and run Rattle programs and prove nothing, and `setup-rattle` says so on the run.
 - **A run takes about a minute.** On a public repository it is free. On a private one it takes about two of the minutes that your plan includes, for each push.
 - **Pull requests from a branch of your own repository are proved once**, by the push to that branch. Pull requests from forks are proved by the pull request. The workflow has no secrets, and the forks' code cannot reach any.
-- **Pin the version.** `setup-rattle` installs the release that it was made for. Say `version: 0.1.0-preview.1` in the step to stay on one.
+- **Pin the version.** `setup-rattle` installs the release that it was made for. Say `version: 0.1.0-preview.2` in the step to stay on one.
 - **What "proved" means.** The checker is a program that is not itself verified, and a contract can say too little: a proof of a weak promise is a proof of a weak promise. Read your contracts. [The threat model](https://github.com/rattle-foundation/rattle/blob/main/rattle/docs/THREAT_MODEL.md) says what is covered. Rattle is a preview: do not rely on it for anything that matters yet.
 
 ## Choose your license
