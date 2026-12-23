@@ -1,0 +1,45 @@
+// `requires` and `ensures` are the contract of `double`. A build with proofs checks it.
+// `cargo rattle build` does not, and says so.
+#[total]
+fn double(x: u8) -> u8
+    requires { x < 128 }
+    ensures { result ≡ x + x }
+{
+    x + x
+}
+
+/// The number halfway between `a` and `b`, rounded down.
+///
+/// The contract says what you want, and not how the code gets it: if `a ≤ b`, the result is
+/// not below `a` and not above `b`. The checker proves it for every `a` and `b` there are.
+/// Try `(a + b) / 2` in place of the line below: it looks the same, and it is wrong when
+/// `a + b` does not fit in a `u32`. The checker refuses it and shows the numbers.
+#[total]
+fn midpoint(a: u32, b: u32) -> u32
+    requires { a ≤ b }
+    ensures lower { a ≤ result }
+    ensures upper { result ≤ b }
+{
+    a + (b - a) / 2
+}
+
+/// Examples. A test checks the ones you thought of, and the contract above checks all of them.
+fn examples_hold() {
+    assert_eq!(midpoint(10, 20), 15);
+    assert_eq!(midpoint(7, 8), 7);
+    assert_eq!(midpoint(0, 0), 0);
+    assert_eq!(midpoint(4_000_000_000, 4_000_000_100), 4_000_000_050);
+}
+
+#[test]
+fn midpoint_examples() {
+    examples_hold();
+}
+
+// `main` prints, so it needs `#[unconfined]`: it may do output, and no contract speaks for it.
+#[unconfined]
+fn main() {
+    examples_hold();
+    println!("Hello, Rattle! Twice 21 is {}.", double(21));
+    println!("Halfway between 10 and 20 is {}.", midpoint(10, 20));
+}

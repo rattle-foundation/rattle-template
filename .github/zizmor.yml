@@ -1,0 +1,7 @@
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        # Rattle's own action: its tag v1 moves with fixes. Pin it to a commit if you want it fixed.
+        rattle-foundation/*: ref-pin
+        actions/*: hash-pin
